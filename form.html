@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Door Visitor Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      padding: 30px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #house-id {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    #name , #message , #media {
+        width: 480px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Visitor Entry Form</h2>
+    <p>You are visiting: <span id="house-id">Loading...</span></p>
+
+    <form id="visitor-form">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="purpose">Purpose of Visit:</label>
+      <select id="purpose" name="purpose" required>
+        <option value="">--Select--</option>
+        <option value="Delivery">Delivery</option>
+        <option value="Guest">Guest</option>
+        <option value="Post">Post</option>
+        <option value="Maintenance">Maintenance</option>
+      </select>
+
+      <label for="message">Message (Optional):</label>
+      <textarea id="message" name="message" rows="4" placeholder="You can type a note here..."></textarea>
+
+
+      <input type="hidden" id="house" name="house"> <!-- Will store the house ID -->
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Get the house ID from URL (like ?house=house123)
+    const params = new URLSearchParams(window.location.search);
+    const houseId = params.get("house");
+
+    // Show house ID on page
+    document.getElementById("house-id").innerText = houseId || "Unknown";
+
+    // Store house ID in hidden field for submission
+    document.getElementById("house").value = houseId;
+
+    // Optional: handle form submission
+    document.getElementById("visitor-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const formData = new FormData(this);
+
+      // Log for now — you can send this to your backend
+      console.log("Form submitted!");
+      for (let pair of formData.entries()) {
+        console.log(pair[0] + ": " + pair[1]);
+      }
+
+      alert("Thank you! Your visit has been logged.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
